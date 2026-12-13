@@ -2,16 +2,16 @@
 // Game registry. A game is a module in shared/<game>/module.js implementing
 // the contract documented in shared/net/module-contract.md; the server never
 // imports game code directly, it asks this registry.
+//
+// Which games exist is not decided here: it is decided once in
+// shared/games.js, which the launcher's menu reads from as well. Registering a
+// game on the server and putting it on the front page are the same act, so one
+// cannot happen without the other.
 // ============================================================================
 
-const loaders = {
-  agrav: () => import('../shared/agrav/module.js'),
-  volley: () => import('../shared/volley/module.js'),
-  volley1: () => import('../shared/volley/module1.js'),
-  volley3: () => import('../shared/volley/module3.js'),
-  rally: () => import('../shared/rally/module.js'),
-  spacewar: () => import('../shared/spacewar/module.js')
-};
+import { gameLoaders } from '../shared/games.js';
+
+const loaders = gameLoaders();
 
 const cache = new Map();
 

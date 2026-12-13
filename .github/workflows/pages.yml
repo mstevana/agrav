@@ -44,10 +44,12 @@ jobs:
       - name: Assemble the site
         run: |
           mkdir -p _site
-          # everything the browser loads: the launcher, both clients, the shared sim and
-          # net layer, and the engine the page hosts for solo play
+          # everything the browser loads: the launcher, every game client, the
+          # shared sim and net layer, and the engine the page hosts for solo play
           cp index.html _site/
-          cp -r agrav volley rally spacewar shared server _site/
+          # the game directories come from the catalogue the menu is built from,
+          # so a new game is deployed by the same entry that puts it on the menu
+          cp -r $(node -e "import('./shared/games.js').then(m => console.log(m.gameDirs().join(' ')))") shared server _site/
           rm -rf _site/server/test
           # Pages runs Jekyll by default, which would skip files starting with _ or .
           touch _site/.nojekyll

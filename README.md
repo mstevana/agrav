@@ -21,6 +21,11 @@ Four games ship today:
 - **[Spacewar!](spacewar/README.md)** — the 1962 classic for up to four ships on a wrapping
   arena around a gravity well, won round by round by the last ship flying.
 
+Those four are the list. `shared/games.js` is where a game is declared — title,
+blurb, client directory and module — and the launcher's menu, the server's
+registry and the static deploy are all built from it, so a new game reaches the
+front page by being added once rather than in three places.
+
 ```
 server/     Node 22 · rooms, sessions, lobby, static files, /api, /ws · one dependency (ws)
             the room/lobby engine also runs in the browser for solo play (solo.js)

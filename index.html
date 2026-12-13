@@ -19,10 +19,27 @@
 <main>
   <h1>AGRAV GAMES</h1>
   <p>multiplayer · browser · up to 12 players · solo vs bots needs no server</p>
-  <a class="game" href="./agrav/"><b>AGRAV</b><span>Anti-gravity combat racing. Six craft, six tracks, rockets, missiles, mines.</span></a>
-  <a class="game" href="./volley/"><b>VOLLEY</b><span>Blobby beach volleyball: 1-on-1, 2-on-2 or 3-on-3. Up to six players, bots fill the rest.</span></a>
-  <a class="game" href="./rally/"><b>SCRAP RALLY</b><span>Top-down car combat for six. Win by the flag, or by being the last car running.</span></a>
-  <a class="game" href="./spacewar/"><b>SPACEWAR!</b><span>The 1962 classic for four ships: a wrapping arena, a gravity well, torpedoes and hyperspace.</span></a>
+  <div id="games"></div>
+  <noscript><p>These games need JavaScript, and so does this menu.</p></noscript>
 </main>
+<script type="module">
+  // The menu is the catalogue, not a copy of it: a game that the server can
+  // host is a game you can reach from here, without anyone having to remember
+  // to add a second entry. Reading shared/games.js loads no game code — the
+  // modules behind it are imported lazily and only by the server.
+  import { GAMES } from './shared/games.js';
+  const into = document.getElementById('games');
+  for (const game of GAMES) {
+    const a = document.createElement('a');
+    a.className = 'game';
+    a.href = game.path;
+    const title = document.createElement('b');
+    title.textContent = game.title;
+    const blurb = document.createElement('span');
+    blurb.textContent = game.blurb;
+    a.append(title, blurb);
+    into.append(a);
+  }
+</script>
 </body>
 </html>
