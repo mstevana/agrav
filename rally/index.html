@@ -32,6 +32,10 @@
   label { display: block; font-size: 12px; color: var(--dim); margin-bottom: 5px; letter-spacing: 0.08em; text-transform: uppercase; }
   input, select { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--line);
     background: rgba(255,255,255,0.05); color: var(--ink); font-size: 15px; font-family: inherit; }
+  /* the dropdown list is drawn by the browser against white, so a translucent
+     background would leave light text on light; give it a solid colour of its own */
+  select { color-scheme: dark; }
+  select option, select optgroup { background: #121725; color: var(--ink); }
   button { padding: 11px 16px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,0.07);
     color: var(--ink); font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
   button:hover:not(:disabled) { border-color: var(--accent); }

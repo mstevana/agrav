@@ -51,7 +51,10 @@ h2 { font-weight: 800; letter-spacing: 0.22em; font-size: 15px; color: var(--acc
 input[type=text] { background: rgba(0,0,0,0.35); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; min-height: 46px; outline: none; letter-spacing: 0.06em; }
 input[type=text]:focus { border-color: var(--accent); }
 input.code { text-transform: uppercase; letter-spacing: 0.3em; font-weight: 800; width: 7.5em; text-align: center; }
-select { background: rgba(0,0,0,0.35); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-height: 46px; }
+select { background: rgba(0,0,0,0.35); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-height: 46px; color-scheme: dark; }
+/* the dropdown list is drawn by the browser against white, so a translucent
+   background would leave light text on light; give it a solid colour of its own */
+select option, select optgroup { background: #0c1222; color: var(--fg); }
 label.opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; color: var(--dim); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; }
 .dim { color: var(--dim); }
 .muted { font-size: 12px; color: var(--dim); letter-spacing: 0.08em; }
