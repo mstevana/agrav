@@ -33,6 +33,11 @@ input, select {
   display: block; width: 100%; margin-top: 4px; padding: 9px 10px; font-size: 16px; border-radius: 8px;
   border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.06); color: var(--text);
 }
+/* The dropdown list is drawn by the browser, not by the panel, so a translucent
+   background lands on white there and the light text disappears. Give the list a
+   solid dark colour of its own, and ask for dark native controls while we are here. */
+select { color-scheme: dark; }
+select option, select optgroup { background: #16213d; color: var(--text); }
 #code { text-transform: uppercase; letter-spacing: 3px; font-weight: 600; }
 .row { display: flex; gap: 10px; margin: 10px 0; align-items: stretch; }
 .row > * { flex: 1; margin: 0; }
