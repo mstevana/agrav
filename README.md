@@ -5,6 +5,11 @@ hosts many rooms of many games at once, a `shared/` simulation and protocol laye
 server and the browser import **unchanged**, and one PWA client per game (three.js, or a 2D canvas for Spacewar). No build
 step anywhere: ES modules are served as they are written.
 
+**Play now, solo against bots, no install:** **https://mstevana.github.io/agrav/agrav/**
+(all four games: https://mstevana.github.io/agrav/). Online play needs the server:
+[INSTALL.md](INSTALL.md) walks through installing, running and removing it step by step,
+on Linux or on Windows through WSL.
+
 Four games ship today:
 
 - **[AGRAV](agrav/README.md)** — a 12-player anti-gravity combat racer in the spirit of the
@@ -37,7 +42,9 @@ npm start            # http://localhost:8080  → the launcher; /agrav/ and /vol
 ```
 
 Open the same URL on a phone on the same network and play yourself. Rooms are joined by a
-four-letter code or from the public list on the menu; the host can add bots.
+four-letter code or from the public list on the menu; the host can add bots. Needs Node.js 22
+or later. From a bare machine, Linux or WSL, [INSTALL.md](INSTALL.md) has every step, and how to
+remove it all again.
 
 ## Playing without a server
 
@@ -155,8 +162,13 @@ sudo apt-get install -y certbot python3-certbot-nginx && sudo certbot --nginx -d
 curl -s http://127.0.0.1:8080/api/health
 ```
 
+Step by step, with what each command should print and how to undo it all: [INSTALL.md](INSTALL.md).
+
 `deploy/agrav.service` runs the server as a system user on `127.0.0.1:8080`;
-`deploy/nginx.conf` terminates TLS, serves the static files and proxies `/api` and `/ws`.
+`deploy/nginx.conf` serves the static files and proxies `/api` and `/ws` on port 80, and
+certbot adds HTTPS to that same site. (It used to ship a `listen 443 ssl` block awaiting
+certbot's certificate lines; nginx rejects that until a certificate exists, and certbot will not
+touch a config nginx rejects, so on a fresh server the site never came up.)
 Environment knobs: `PORT`, `HOST`, `STATIC_ROOT`, `MAX_ROOMS`, `TICK_BUDGET_MS`,
 `RECONNECT_GRACE_MS`, `EMPTY_ROOM_TTL_MS`, `RATE_LIMIT_PER_SEC`, `LOG_LEVEL`, `DATA_DIR`.
 
@@ -164,9 +176,11 @@ Environment knobs: `PORT`, `HOST`, `STATIC_ROOT`, `MAX_ROOMS`, `TICK_BUDGET_MS`,
 `./data` beside the checkout; the systemd unit mounts the checkout read-only and points it
 at `/var/lib/agrav` through `StateDirectory`, which is the directory to back up. Setting it
 to the empty string keeps records in memory only, so nothing survives a restart.
-Update with `git pull && npm install --omit=dev && systemctl restart agrav`
-(a restart drops live races; do it between sessions or run a second instance on another
-port and switch nginx).
+Update by running the installer again, `sudo bash /opt/agrav/deploy/install.sh <git-url> <domain>`:
+it pulls, reinstalls and restarts, and leaves the nginx site, certbot's HTTPS included, alone. A
+plain `git pull` as root in `/opt/agrav` is refused, because the checkout belongs to the service
+user ("dubious ownership"). A restart drops live races; do it between sessions, or run a second
+instance on another port and switch nginx.
 
 ## Licence
 
