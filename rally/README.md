@@ -103,9 +103,14 @@ it down where the ammo normally sits. Mines and the bumper are not part of it.
 | Nitro | N or left shift | LB |
 
 Holding the brake at rest backs the car up, so there is no separate reverse to
-find. On a phone there are on-screen buttons for all of it. The lobby lists the
-lot, drawn from the same table the input code binds from, so a key that is
-listed is a key that works.
+find. On a phone there are on-screen buttons for all of it.
+
+**H or ?** puts the same list over the race, which is where you need it: nobody
+reads the lobby twice, and the moment you want to know what drops a mine is the
+moment somebody is on your bumper. The race does not stop for it — five other
+cars are still driving — so the panel sits to one side and the driving keys keep
+working underneath. The lobby and the overlay are drawn from the same table the
+input code binds from, so a key that is listed is a key that works.
 
 ## Pickups
 

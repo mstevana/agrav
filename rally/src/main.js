@@ -23,7 +23,7 @@ const $ = (id) => document.getElementById(id);
 const ui = {
   menu: $('menu'), lobby: $('lobby'), over: $('over'), garage: $('garage'), status: $('status'),
   name: $('name'), code: $('code'), rooms: $('rooms'), seats: $('seats'), roomcode: $('roomcode'),
-  sharelink: $('sharelink'), hostopts: $('hostopts'), lobbymsg: $('lobbymsg'), controls: $('controls'),
+  sharelink: $('sharelink'), hostopts: $('hostopts'), lobbymsg: $('lobbymsg'), controls: $('controls'), help: $('help'), helpkeys: $('helpkeys'),
   ready: $('ready'), addbot: $('addbot'), start: $('start'),
   overtitle: $('overtitle'), oversub: $('oversub'), overrows: $('overrows'), overmoney: $('overmoney'),
   touch: $('touch')
@@ -233,18 +233,39 @@ for (const sel of [OPT.lobTrack, OPT.lobLaps, OPT.lobBots, OPT.lobFill]) {
  * What each control is, written out of the same table the input code binds from,
  * so a key that is listed is a key that works. Drawn once: it never changes.
  */
-function renderControls() {
-  if (!ui.controls || ui.controls.childElementCount) return;
-  ui.controls.innerHTML = CONTROLS.map(c =>
+function renderControls(into) {
+  if (!into || into.childElementCount) return;
+  into.innerHTML = CONTROLS.map(c =>
     `<div class="what">${c.what}</div>` +
     `<div class="bound">${c.keys.map(k => `<kbd>${keyLabel(k)}</kbd>`).join('')}` +
     (c.pad ? `<span class="pad">${c.pad}</span>` : '') + '</div>').join('');
 }
 
+/**
+ * The same list again, over the race. Nobody reads the lobby twice, and the
+ * moment you need to know which key drops a mine is the moment somebody is on
+ * your bumper. It does not stop the race — five other cars are still driving,
+ * and this is not a game that can pause — so it sits to one side and the
+ * driving keys keep working underneath it.
+ */
+function toggleHelp(on) {
+  renderControls(ui.helpkeys);
+  const show = on === undefined ? !ui.help.classList.contains('on') : !!on;
+  ui.help.classList.toggle('on', show);
+}
+
+addEventListener('keydown', (e) => {
+  if (e.code !== 'KeyH' && e.code !== 'Slash') return;
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName || '')) return;   // someone is typing
+  if (!app.playing) return;
+  e.preventDefault();
+  toggleHelp();
+});
+
 function onRoom(room) {
   app.room = room;
   if (!room) return;
-  renderControls();
+  renderControls(ui.controls);
   const isHost = room.hostId === room.you;
   const me = room.players.find(p => p.id === room.you);
   app.imReady = !!me?.ready;
@@ -352,6 +373,7 @@ function stopRace() {
   app.playing = false;
   input.enabled = false;
   ui.touch.classList.remove('on');
+  toggleHelp(false);
   audio.stopEngine();
 }
 

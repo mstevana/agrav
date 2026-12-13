@@ -110,11 +110,16 @@ export const CONTROLS = Object.freeze([
   { what: 'Brake, then reverse', bit: IN.BRAKE, keys: ['ArrowDown', 'KeyS'], pad: 'LT or X' },
   { what: 'Fire', bit: IN.FIRE, keys: ['Space'], pad: 'RB or Y' },
   { what: 'Drop a mine', bit: IN.MINE, keys: ['KeyM'], pad: 'B' },
-  { what: 'Nitro', bit: IN.NITRO, keys: ['KeyN', 'ShiftLeft'], pad: 'LB' }
+  { what: 'Nitro', bit: IN.NITRO, keys: ['KeyN', 'ShiftLeft'], pad: 'LB' },
+  // Not a car control and not read by `sample`: main.js watches for it and
+  // shows this very list over the race. It lives here so the list can mention
+  // itself, and so the page is told not to act on the key either.
+  { what: 'Show these controls', keys: ['KeyH', 'Slash'], ui: true }
 ]);
 
 /** how a key code reads on a key */
-export const keyLabel = (code) => code.startsWith('Key') ? code.slice(3)
+export const keyLabel = (code) => code === 'Slash' ? '?'
+  : code.startsWith('Key') ? code.slice(3)
   : code.startsWith('Arrow') ? { ArrowLeft: '\u2190', ArrowRight: '\u2192', ArrowUp: '\u2191', ArrowDown: '\u2193' }[code]
   : code === 'Space' ? 'Space'
   : code === 'ShiftLeft' ? 'Shift'

@@ -49,6 +49,18 @@ test('controls: the steering keys steer, and the named side is the side it goes'
   assert.equal(listed.length, left.length + right.length, 'and it mentions nothing that does not');
 });
 
+test('controls: the keys that are not car controls do not collide with the ones that are', () => {
+  const driving = new Set(CONTROLS.filter(c => !c.ui).flatMap(c => c.keys));
+  for (const c of CONTROLS.filter(c => c.ui)) {
+    for (const code of c.keys) {
+      assert.ok(!driving.has(code), `${c.what} uses ${keyLabel(code)}, which already drives the car`);
+      // and holding it must not ask the car for anything
+      assert.equal(holding(code).sample(1 / 60).bits, 0, `${keyLabel(code)} should not reach the car`);
+      assert.equal(holding(code).sample(1 / 60).steer, 0);
+    }
+  }
+});
+
 test('controls: nothing held is nothing asked for', () => {
   const i = holding();
   assert.equal(i.sample(1 / 60).bits, 0);

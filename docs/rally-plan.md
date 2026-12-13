@@ -871,3 +871,17 @@ The panel went below Ready and Start rather than above them. Above, on a phone,
 it pushed both off the bottom of the screen — measured at 390 by 780, where
 Ready moved from 659 to 945 — and the keys are reference while the buttons are
 what you came for.
+
+**The controls are over the race too, on H or ?** The lobby list only helps
+before the flag, and the moment you want to know what drops a mine is the moment
+somebody is on your bumper. The panel is the same table rendered twice, so the
+two cannot disagree, and the table now names its own key — which also puts it in
+the set the page is told not to act on.
+
+It does not pause. Five other cars are still driving and this is not a game that
+can stop for one of them, so the panel sits to one side and the driving keys keep
+working underneath it; a browser check confirms the car is still doing 22 m/s
+with the panel open. It is anchored below the status line and capped short of the
+hull bar rather than centred: centred, it ran over the HUD at 480 pixels tall.
+A test checks the keys that are not car controls collide with none that are, and
+fails if the help key is moved onto one.

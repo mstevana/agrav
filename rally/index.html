@@ -72,6 +72,18 @@
   td.me { color: var(--accent); font-weight: 700; }
   .money { color: var(--good); font-weight: 700; }
   /* touch controls */
+  /* the controls, over the race: H or ? while driving. The race does not stop
+     for it — five other cars are still going — so it is a card to one side
+     rather than a curtain over the middle. */
+  /* Anchored below the status line and capped short of the hull bar, rather
+     than centred: centred, it ran over the HUD on a short window. */
+  #help { position: fixed; z-index: 7; top: 72px; left: 24px;
+    width: 300px; max-width: calc(100vw - 48px); max-height: calc(100vh - 172px); overflow: auto;
+    padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px;
+    background: rgba(8,10,16,0.88); backdrop-filter: blur(6px); display: none; }
+  #help.on { display: block; }
+  #help h2 { margin-top: 0; }
+  #help .dismiss { margin-top: 14px; font-size: 11px; color: var(--dim); }
   #touch { position: fixed; inset: 0; z-index: 3; display: none; }
   body.touch #touch.on { display: block; }
   #steerzone { position: absolute; left: 0; bottom: 0; width: 55%; height: 45%; }
@@ -89,6 +101,12 @@
 <canvas id="scene"></canvas>
 <canvas id="hud"></canvas>
 <div id="status">offline</div>
+
+<div id="help">
+  <h2>Controls</h2>
+  <div class="keys" id="helpkeys"></div>
+  <div class="dismiss">H or ? to close · the race does not stop</div>
+</div>
 
 <div id="touch"><div id="steerzone"></div>
   <div class="tbtn" id="t-brake">BRK</div><div class="tbtn" id="t-fire">FIRE</div>
